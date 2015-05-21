@@ -1,1 +1,1 @@
-Welcome to the complexnets wiki!
+Complex Networks C++ library
