@@ -351,12 +351,11 @@ Besides the use of design patterns as a way to enrich and empower the design, it
 **LSP - Liskov Substitution Principle: is a particular definition of a subtyping relation, called (strong) behavioral subtyping, and states that given q(x) to be a property provable about objects x of type T, then q(y) should be true for objects y of type S where S is a subtype of T.**ISP - Interface Segregation Principle: supports the idea that many client specific interfaces are better than one general purpose interface.
 **DIP - Dependency Inversion Principle: states that High-level modules should not depend on low-level modules, both should depend on abstractions, and that abstractions should not depend upon details, details should depend upon abstractions.**LoD - Law of Demeter: Law of Demeter, object oriented principle used to accomplish loose coupling. The Law of Demeter for functions requires that a method m of an object O may only invoke the methods of the following kinds of objects:
 
-#O itself
-#m's parameters
-#Any objects created/instantiated within m
-#O's direct component objects
-#A global variable, accessible by O, in the scope of m
-
+ - O itself
+ - m's parameters
+ - Any objects created/instantiated within m
+ - O's direct component objects
+ - A global variable, accessible by O, in the scope of m
 
 ## Coding Conventions ##
 
@@ -373,7 +372,8 @@ Instead, use references:
 ```
 getVector(vector& v); // v is output
 void setVector(const vector& v); // v is // input
-```**Receiving native data types: do not use & - You'd be using a useless indirection.
+```
+**Receiving native data types: do not use & - You'd be using a useless indirection.
 ```
 void setParams(const float& speed); //BAD
 void setParams(float speed); // GOOD
@@ -387,14 +387,12 @@ astyle --options=none --convert-tabs -bSKpUH -k1 *.h *.cpp
 you can use –-recursive from the top directory
 NOTE: use version >= 2.02, not the one from Ubuntu
 **Casting: Always prefer in this order
-#Function-style cast: foo = int(x);
-#Static cast: foo = static\_cast**
+ - Function-style cast: foo = int(x);
+ - Static cast: foo = static\_cast**
 
 <bar\_type>
 
-(x);
-#Dynamic\_cast: This shouldn’t be needed
-#C-style cast: foo = (foo\_type)x; This is abolished, except for calling c code which is not the case of the library
+**(x); Dynamic\_cast: This shouldn’t be needed C-style cast: foo = (foo\_type)x; This is abolished, except for calling c code which is not the case of the library**
 
 ## Testing ##
 
@@ -409,6 +407,6 @@ All classes and all code paths in the library should have a unit test associated
 /8run make
 **run ./tests and check the results**When changing code, verify that all tests pass before committing to ensure no regression. If new code paths are added, a new test cases should be added to the feature’s unit tests.
 **Regularly run the code coverage and CodeMetrics sh scripts, that should generate code coverage and metrics reports. cccc, gcov and lcov should be installed. Important things from this reports that should be enforced or checked are:
-#Line Coverage: we should have always above 90% of code coverage for the library project (the UI separate and because of QT won’t get to that coverage).
-#Function coverage: Always above 90% as well
-#LoC, LoT: Usually the number of lines of code is the same order of magnitude as the lines of test code. If lines or code are much greater, it might be good to check the coverage**Design: If a class is difficult to unit test, it reflects a design issue. When designing the classes we must always think about how it will be tested.
+Line Coverage: we should have always above 90% of code coverage for the library project (the UI separate and because of QT won’t get to that coverage).
+Function coverage: Always above 90% as well
+LoC, LoT: Usually the number of lines of code is the same order of magnitude as the lines of test code. If lines or code are much greater, it might be good to check the coverage**Design: If a class is difficult to unit test, it reflects a design issue. When designing the classes we must always think about how it will be tested.
