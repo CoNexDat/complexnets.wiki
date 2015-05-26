@@ -21,7 +21,7 @@ High Level Design
 
 ComplexNets++ Library design has the following as main goals:
 
-**Focus in both memory and time efficiency. Also, the user of the library (programmer) must be able to somehow “adjust” the tradeoff between these too**Focus in extensibility
+**Focus in both memory and time efficiency. Also, the user of the library (programmer) must be able to somehow “adjust” the tradeoff between these too** Focus in extensibility
 
 In order to accomplish these requirements, the design of the graph and vertex classes is the key to success, and the solution is to build them really simple, and provide a very simple way of extension. The way of extension selected is Aspect Oriented Programming – to extend a given graph or vertex through adding aspects to it. This allows one user of the library to store information X and Y in his vertices, while user B stores information X and Z, reusing the overlapping code but not paying the memory or efficiency cost of the components they don’t intend to use.
 Also, as inheritance and virtual methods are enemies of high performance and also impact on memory storage within the levels of memory efficiency we intend to achieve, the design minimizes inheritance and virtual methods in graph and vertex class. This way, all calls are resolved by the compiler, thus avoiding virtual table lookups for graphs and vertices in critical algorithms, and we get all the benefits of static polimorfism. The use of dynamic polimorfism is only recommended for factories or classes that aren’t called inside algorithms iterations.
