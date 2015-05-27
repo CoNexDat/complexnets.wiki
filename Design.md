@@ -92,7 +92,7 @@ public:
 
 Then, a user can traverse the graph only by coding a visitor which implements the visitVertex method. This is great because of the following reasons:
 
-**Write the traversal algorithms only once Test the traversal algorithms only once and test the visitor separately
+**Write the traversal algorithms only once** Test the traversal algorithms only once and test the visitor separately
 **If wrote a visitor and want to change the traversal, only change the traversal class. No need to re-test the visitor or the traversal because they are independently implemented and independently tested.**
 
 Also, note that the algorithm is independent of the type of Graph and type of vertex, thanks to generic programming.
