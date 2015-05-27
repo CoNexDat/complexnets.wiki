@@ -268,7 +268,7 @@ where WeightedVertex is the template parameter for the Vertex type to be used, a
 
 &lt;Graph&gt;
 
- >, so this, in the eyes of the compiler, would be as if there is a class WeightedAspect that inherits from DirectedAspect, which inherits from Graph class. The powerful part of this is that any combination is allowed.
+&gt;, so this, in the eyes of the compiler, would be as if there is a class WeightedAspect that inherits from DirectedAspect, which inherits from Graph class. The powerful part of this is that any combination is allowed.
 
 Inside the aspect code, we can do three things:
 
