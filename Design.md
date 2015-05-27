@@ -100,10 +100,10 @@ So at the moment of traversing a graph, if a new traversal is needed, a traverse
 
 ## Calculations ##
 
-There are several calculations partially or totally
-**Degree Distribution**Strength Distribution
-**Nearest neighbors degree**Clustering Coefficient
-**Shell Index**Betweenness (Not working yet)
+There are several calculations partially or totally 
+**Degree Distribution** Strength Distribution 
+**Nearest neighbors degree** Clustering Coefficient 
+**Shell Index** Betweenness (Not working yet)
 
 Each of these calculations has an associated generic interface, which is implemented for different kinds of graphs – also can be reused among graph types when the algorithm doesn’t vary between graph types.
 As generally, for a given graph there exist a full set of calculations, the library also provides the IGraphFactory interface, to provide factories that exposes creation primitives for all basic algorithms for a given graph.
