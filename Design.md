@@ -370,13 +370,13 @@ Instead, use references:
 getVector(vector& v); // v is output
 void setVector(const vector& v); // v is // input
 ```
-**Receiving native data types: do not use & - You'd be using a useless indirection.
+**Receiving native data types: do not use & - You'd be using a useless indirection.**
 ```
 void setParams(const float& speed); //BAD
 void setParams(float speed); // GOOD
 ```
 **Do not use the return value of methods for error codes, use exception handling instead. Build an exception hierarchy that inherit from MiLi GenericException as in GraphExceptions.h
-Typedef the types as self-documenting method**Use astyle before each commit:
+Typedef the types as self-documenting method.** Use astyle before each commit:
 Use the following command line:
 ```
 astyle --options=none --convert-tabs -bSKpUH -k1 *.h *.cpp
