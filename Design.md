@@ -360,9 +360,7 @@ Besides the use of design patterns as a way to enrich and empower the design, it
 
 Some things to consider while coding:
 
-**const-correctness: Mutable objects when explicitly needed. If they won’t be changed, const them for compiler optimizations. Also, methods should be static when not using internal state, const when using but not changing internal state, and regular when changing internal state**sign-correctness: If we use positive numbers for example, declare them as unsigned int
-**Use references as much as possible. Minimize pointers and pointer arithmetic**Never pass objects by value, this is really expensive. Always by reference, except when they are native types as int or long
-**Do not return containers, nor accept them by value:
+**const-correctness: Mutable objects when explicitly needed. If they won’t be changed, const them for compiler optimizations. Also, methods should be static when not using internal state, const when using but not changing internal state, and regular when changing internal state** sign-correctness: If we use positive numbers for example, declare them as unsigned int. **Use references as much as possible. Minimize pointers and pointer arithmetic.** Never pass objects by value, this is really expensive. Always by reference, except when they are native types as int or long. **Do not return containers, nor accept them by value:**
 ```
 vector getVector(); // WRONG
 void setVector(vector v); // WRONG
